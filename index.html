@@ -1,23 +1,122 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <title>Expense Tracker</title>
+
   <style>
-    body { font-family: Arial; margin: 40px auto; width: 350px; }
-    input { padding: 8px; margin: 5px 0; width: 90%; }
-    button { padding: 8px 12px; margin-top: 8px; }
-    li { margin: 6px 0; background: #eee; padding: 6px; border-radius: 5px; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 380px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    li {
+      background: #f0f0f0;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .delete-btn {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .delete-btn:hover {
+      background: #a71d2a;
+    }
+
+    .total {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+    }
   </style>
+
 </head>
 <body>
-  <h2>Expense Tracker</h2>
-  
-  <input id="item" placeholder="Expense Name">
-  <input id="amount" type="number" placeholder="Amount">
-  <button onclick="addExpense()">Add Expense</button>
 
-  <ul id="list"></ul>
-  <h3>Total: ₹<span id="total">0</span></h3>
+  <div class="container">
+    <h2>Expense Tracker</h2>
+
+    <input id="item" placeholder="Expense Name">
+    <input id="amount" type="number" placeholder="Amount (₹)">
+    <button onclick="addExpense()">Add Expense</button>
+
+    <ul id="list"></ul>
+
+    <div class="total">Total: ₹<span id="total">0</span></div>
+  </div>
 
   <script>
     let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
@@ -29,8 +128,11 @@
       let sum = 0;
 
       expenses.forEach((exp, i) => {
-        list.innerHTML += `<li>${exp.name} - ₹${exp.amount} 
-        <button onclick="removeExpense(${i})">Delete</button></li>`;
+        list.innerHTML += `
+          <li>
+            ${exp.name} - ₹${exp.amount}
+            <button onclick="removeExpense(${i})" class="delete-btn">Delete</button>
+          </li>`;
         sum += exp.amount;
       });
 
@@ -53,5 +155,6 @@
 
     updateUI();
   </script>
+
 </body>
 </html>

@@ -1,109 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simple Calculator</title>
+  <title>Expense Tracker</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f2f2f2;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-    .calculator {
-      background: #fff;
-      padding: 20px;
-      border-radius: 15px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-      width: 250px;
-    }
-    input {
-      width: 100%;
-      height: 40px;
-      text-align: right;
-      margin-bottom: 10px;
-      font-size: 18px;
-      border: none;
-      background: #eee;
-      border-radius: 8px;
-      padding-right: 10px;
-    }
-    button {
-      width: 50px;
-      height: 50px;
-      margin: 5px;
-      font-size: 18px;
-      border: none;
-      background: #3498db;
-      color: white;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    button:hover {
-      background: #2980b9;
-    }
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+    body { font-family: Arial; margin: 40px auto; width: 350px; }
+    input { padding: 8px; margin: 5px 0; width: 90%; }
+    button { padding: 8px 12px; margin-top: 8px; }
+    li { margin: 6px 0; background: #eee; padding: 6px; border-radius: 5px; }
   </style>
 </head>
 <body>
-  <div class="calculator">
-    <input type="text" id="display" disabled>
-    <div class="buttons">
-      <button onclick="append('7')">7</button>
-      <button onclick="append('8')">8</button>
-      <button onclick="append('9')">9</button>
-      <button onclick="append('/')">÷</button>
+  <h2>Expense Tracker</h2>
+  
+  <input id="item" placeholder="Expense Name">
+  <input id="amount" type="number" placeholder="Amount">
+  <button onclick="addExpense()">Add Expense</button>
 
-      <button onclick="append('4')">4</button>
-      <button onclick="append('5')">5</button>
-      <button onclick="append('6')">6</button>
-      <button onclick="append('*')">×</button>
-
-      <button onclick="append('1')">1</button>
-      <button onclick="append('2')">2</button>
-      <button onclick="append('3')">3</button>
-      <button onclick="append('-')">−</button>
-
-      <button onclick="append('0')">0</button>
-      <button onclick="append('.')">.</button>
-      <button onclick="calculate()">=</button>
-      <button onclick="append('+')">+</button>
-
-      <button onclick="clearDisplay()" style="width: 110px; background: #e74c3c;">C</button>
-      <button onclick="backspace()" style="width: 110px; background: #f39c12;">⌫</button>
-    </div>
-  </div>
+  <ul id="list"></ul>
+  <h3>Total: ₹<span id="total">0</span></h3>
 
   <script>
-    let display = document.getElementById('display');
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 
-    function append(value) {
-      display.value += value;
+    function updateUI() {
+      const list = document.getElementById("list");
+      const total = document.getElementById("total");
+      list.innerHTML = "";
+      let sum = 0;
+
+      expenses.forEach((exp, i) => {
+        list.innerHTML += `<li>${exp.name} - ₹${exp.amount} 
+        <button onclick="removeExpense(${i})">Delete</button></li>`;
+        sum += exp.amount;
+      });
+
+      total.textContent = sum;
+      localStorage.setItem("expenses", JSON.stringify(expenses));
     }
 
-    function clearDisplay() {
-      display.value = '';
+    function addExpense() {
+      const name = document.getElementById("item").value;
+      const amt = Number(document.getElementById("amount").value);
+      if(name.trim() === "" || amt <= 0) return;
+      expenses.push({name, amount: amt});
+      updateUI();
     }
 
-    function backspace() {
-      display.value = display.value.slice(0, -1);
+    function removeExpense(index) {
+      expenses.splice(index, 1);
+      updateUI();
     }
 
-    function calculate() {
-      try {
-        display.value = eval(display.value);
-      } catch {
-        display.value = 'Error';
-      }
-    }
+    updateUI();
   </script>
 </body>
 </html>
